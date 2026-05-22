@@ -1,0 +1,358 @@
+@font-face {
+    font-family: 'Ticketing';
+    src: url('/font/Ticketing.ttf');
+}
+
+:root {
+    --blue:       #001aff;
+    --white:      #ffffff;
+    --black:      #000000;
+    --font-face:  "mono45-headline", monospace;
+    --font-mono:  'Andale Mono', monospace;
+    --font-title: 'Ticketing', monospace;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body {
+    background: var(--black);
+    height: 100vh;
+    width: 100vw;
+    padding: clamp(0.75rem, 3vw, 2.5rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: none;
+    overflow: hidden;
+}
+
+section { 
+    width: 100%; height: 100%; }
+
+.computerscreen {
+    width: 100%;
+    height: 100%;
+    background-color: var(--blue);
+    background-image: radial-gradient(circle, rgba(99,99,99,0.45) 1.5px, transparent 0.05px);
+    background-size: 5px 5px;
+    border-radius: clamp(16px, 5vw, 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.topnav {
+    flex-shrink: 0;
+    color: var(--black);
+    background-color: var(--white);
+    font-family: var(--font-face);
+    font-size: clamp(0.6rem, 2.5vw, 0.85rem);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    align-items: center;
+    padding: 0.4rem clamp(0.75rem, 3vw, 1.5rem);
+    border-bottom: 2px solid var(--black);
+    letter-spacing: 0.05em;
+    z-index: 10;
+}
+
+.topnav a {
+    text-decoration: none;
+    color: var(--black);
+    font-weight: 800;
+}
+
+.leftsideditems {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rightsideditems {
+    display: flex;
+    align-items: center;
+}
+
+#laptopicon {
+    width: clamp(1.2rem, 2.8vw, 1.8rem);
+    flex-shrink: 0;
+    display: block;
+}
+
+.items {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.items:hover {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.archivelayout {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.archivesidebar {
+    position: absolute;
+    left: 0; top: 0;
+    width: 35%;
+    height: 100%;
+    padding: clamp(1rem, 2vw, 3rem) clamp(1rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+
+    
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+
+.titleoutline {
+    color: transparent;
+    -webkit-text-stroke: 0.5px var(--white);
+}
+
+.archivesubtitle {
+    font-family: var(--font-face);
+    font-size: clamp(0.65rem, 1.3vw, 0.9rem);
+    
+    color: var(--white);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+.archivesidebartext { 
+    display: contents; 
+}
+
+.archivedesc {
+    font-family: var(--font-mono);
+    font-size: clamp(0.55rem, 1vw, 0.72rem);
+    color: var(--white);
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    opacity: 0.85;
+}
+
+.archivetitle {
+    font-family: var(--font-face);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    color: var(--white);
+    border: 1px solid var(--white);
+    padding: 0.5rem 0 0.5rem 1rem;
+    width: fit-content;
+    padding-right: 1rem;
+}
+
+.divider {
+    font-family: var(--font-face) ;
+    color: var(--white);
+    font-size: clamp(1rem, 2vw, 3rem);
+    padding-top: 0.5rem;
+}
+
+.archivescroll {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 2;
+    background: transparent;
+    padding: clamp(1rem, 2.5vw, 1.8rem);
+    padding-left: 36%;
+}
+
+.archivescroll::-webkit-scrollbar { width: 5px; }
+.archivescroll::-webkit-scrollbar-track { background: transparent; }
+.archivescroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
+
+
+
+
+.archivegrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.3rem, 1.5vw, 0.6rem);
+}
+
+
+
+
+.archivecard {
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    animation: cardscroll linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 100%;
+}
+
+@keyframes cardscroll {
+    0%   { opacity: 0; transform: translateY(60px) scale(0.94); }
+    18%  { opacity: 1; transform: translateY(0)    scale(1);    }
+    82%  { opacity: 1; transform: translateY(0)    scale(1);    }
+    100% { opacity: 0; transform: translateY(-20px) scale(0.97); }
+}
+
+@supports not (animation-timeline: view()) {
+    .archivecard { opacity: 1; transform: none; animation: none; }
+}
+
+.cardtable {
+    width: 100%;
+    border-collapse: collapse;
+    padding:0.2rem;
+    font-family: var(--font-mono);
+    font-size: clamp(0.5rem, 0.9vw, 0.65rem);
+}
+
+.cardtable td {
+    padding: 0.3rem;
+    border: 1.5px solid var(--blue);
+    color: var(--blue);
+    vertical-align: middle;
+    padding:0.5rem;
+}
+
+.cardtable td:first-child {
+    width: 36%;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-right: 1.5px solid var(--blue);
+}
+
+.cardimg {
+    position: relative;
+    background: var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    overflow: hidden;
+    padding: 3rem;
+}
+
+.cardimg img {
+    width: 60%;
+    height: 90%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardimg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    opacity: 0;
+    mix-blend-mode: multiply;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.archivecard:hover .cardimg img  { 
+    transform: scale(1.2); 
+}
+
+@media (max-width: 768px) {
+    body { overflow: hidden; }
+    .items { display: none; }
+
+.archivelayout {
+        display: block;
+        overflow-y: auto;
+        overflow-x: hidden;
+        flex: 1;
+    }
+
+.archivesidebar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 1.2rem 1rem 1rem;
+        pointer-events: all;
+        overflow: visible;
+        z-index: 10;
+        background-color: var(--blue);
+        background-image: radial-gradient(circle, rgba(99,99,99,0.45) 1.5px, transparent 0.05px);
+        background-size: 5px 5px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+}
+
+.archivetitle    { font-size: clamp(2rem, 10vw, 3.5rem); }
+.archivesubtitle { font-size: clamp(0.6rem, 3vw, 0.8rem); }
+.divider         { display: none; }
+.archivesidebartext { display: block; }
+
+
+.archivedesc {
+     display: block;   
+     width:fit-content;
+     font-size: clamp(0.55rem, 2.5vw, 0.7rem);
+     padding:0;
+}
+
+    .archivescroll {
+        position: relative;
+        inset: auto;
+        overflow: visible;
+        background: transparent;
+        z-index: 99;
+ }
+
+    .archivecard {
+        opacity: 1;
+        animation: none;
+        transform: none;
+    }
+
+    .archivegrid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .cardtable { font-size: clamp(0.6rem, 3.5vw, 0.8rem); }
+    .cardimg img { width: 85%; height: 95%; }
+    .cardimg { padding: 1rem; }
+}
+
+@media (pointer: coarse) {
+    body { cursor: auto; }
+    .vectorpoint { display: none; }
+}
+
+
+.vectorpoint {
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    transition: opacity 1s linear;
+    z-index: 9999;
+}
+
+.topbar__menu-item {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.topbar__menu-item:hover {
+    background-color: var(--black);
+    color: var(--white);
+}
